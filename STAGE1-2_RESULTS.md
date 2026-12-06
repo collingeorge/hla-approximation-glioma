@@ -6,6 +6,13 @@ This substitutes for `src/stage1.py`, which could not be executed locally.
 
 **Gate status: PASS.** Stage 2 may proceed.
 
+> **Correction, 6 December 2026.** The section on specimen type below originally
+> concluded that hypermutation in this cohort is "more plausibly constitutional
+> or sporadic MMR deficiency" and that temozolomide attribution is "almost
+> certainly wrong." Mutational spectra have since been computed and do not
+> support either statement. The section is revised and the analysis is reported
+> under *Hypermutation mechanism* below.
+
 ---
 
 ## Cohort
@@ -31,25 +38,77 @@ Stage 3): mean 237.5 binding pMHC in GBM, 79.3 in LGG, range 0–18,807.
 
 ### Every specimen is a primary tumour
 
-Not one recurrence (`sample_type` 02) in 531 patients. This settles a question
-a previous analysis by this author could not answer.
+Not one recurrence (`sample_type` 02) in 531 patients.
 
-That analysis attributed its hypermutated stratum to temozolomide-induced
-hypermutation, and conceded only that TMZ attribution "cannot be confirmed."
-It can be checked, and the attribution is almost certainly **wrong**: these
-specimens were resected before adjuvant therapy, so post-treatment alkylator
-hypermutation is not what this cohort contains.
+A previous analysis by this author attributed its hypermutated stratum to
+temozolomide-induced hypermutation, conceding only that TMZ attribution "cannot
+be confirmed." Specimen type is checkable, and it establishes **timing, not
+mechanism**: these specimens were catalogued as resected before adjuvant
+therapy, which makes post-treatment alkylator hypermutation an unlikely
+explanation for most of the cohort.
 
-Two consequences:
+It does not establish what the mechanism *is*, and it does not rule alkylator
+damage out in every case. See below.
 
-1. Findings on post-treatment MMR-deficient hypermutation (Touat et al., 2020)
-   apply only weakly to this cohort.
-2. Hypermutation in these samples is more plausibly constitutional or sporadic
-   MMR deficiency — the context in which checkpoint response has been
-   favourable rather than poor (Bouffet et al., 2016).
+## Hypermutation mechanism
 
-This should be confirmed with mutational signature analysis before being
-asserted anywhere. Specimen type establishes timing, not mechanism.
+*Added 6 December 2026. Cohort characterization, not a research result; the
+mechanisms of glioma hypermutation are established in the literature
+(Acta Neuropathologica 2023; Nature Genetics 2026).*
+
+All 3,600,963 MAF rows were rescanned and a 96-channel trinucleotide spectrum
+computed per patient, normalised to pyrimidine reference. **Six of 531 patients
+exceed TMB ≥ 10/Mb** (total variants ÷ 38 Mb).
+
+| Patient | Type | SNVs | C>T | CpG share of C>T | C>A | Dominant channels | Reading |
+|---|---|---|---|---|---|---|---|
+| TCGA-06-5416 | GBM | 18,258 | 60% | 61% | 26% | T[C>T]G 19.4%, T[C>A]T 15.4% | POLE (SBS10a + SBS10b peaks) |
+| TCGA-DU-6392 | LGG | 15,669 | 60% | 54% | 24% | G[C>T]G, C[C>A]T, A[C>T]G | Mixed; not confidently assignable |
+| TCGA-DU-6407 | LGG | 2,661 | 97% | 3.6% | 0.7% | C[C>T]C, G[C>T]C, T[C>T]C | SBS11-like (alkylator) |
+| TCGA-19-1787 | GBM | 845 | 92% | 91% | 3.1% | G[C>T]G, A[C>T]G, C[C>T]G | Clock-like (SBS1) |
+| TCGA-HT-8564 | LGG | 630 | 92% | 91% | 3.0% | A[C>T]G, G[C>T]G, C[C>T]G | Clock-like (SBS1) |
+| TCGA-DU-7298 | LGG | 407 | 4.7% | — | 89% | C[C>A]T, C[C>A]A, T[C>A]C | C>A dominant; possible oxidative artifact |
+
+Non-hypermutated baseline (10 largest, pooled, n = 2,044): C>T 54.5%, CpG share
+of C>T 70.6%, C>A 16.6%.
+
+**These six do not share a mechanism.** One is POLE. One carries an alkylator
+profile. Two are CpG-C>T dominated above 90%, which is clock-like deamination
+rather than a repair defect — they cross the TMB threshold without being
+hypermutators in the mechanistic sense. One is almost entirely C>A, a pattern
+more consistent with oxidative damage or a sequencing artifact. One is mixed.
+
+The supportable statement is that hypermutation in this cohort is
+**mechanistically heterogeneous, and a TMB threshold alone does not identify a
+coherent biological group.**
+
+### An open provenance question
+
+TCGA-DU-6407 shows a textbook SBS11 profile — 97% C>T, only 3.6% of it at CpG,
+concentrated at NpCpC and NpCpT — in a specimen whose barcode ends `-01`
+(Primary Solid Tumor), as do all 531.
+
+Either prior alkylator exposure is not captured by the barcode, or the specimen
+label is wrong, or the signature call is unreliable at this sample size. This
+should be checked against GDC treatment annotation before anyone describes this
+cohort as alkylator-naive.
+
+### Discrepancy with the withdrawn analysis
+
+The withdrawn Section 4 of the companion manuscript reported **37 hypermutated
+of 243** samples. This run finds **6 of 531**. Those cannot both describe the
+same underlying data. The difference is presumably a different TMB denominator
+or variant-counting rule; the withdrawn section stated neither, and its code no
+longer exists. This is independent evidence that those numbers were unreliable.
+
+### Limitations of the spectra
+
+Channels were summarised by substitution type and CpG share, **not** deconvolved
+against COSMIC reference signatures. The POLE and SBS11 calls are clear on
+inspection; the mixed case is not callable this way. n = 6, so every statement
+describes individual samples rather than a population. The TMB denominator
+(38 Mb) is approximate and the threshold choice moves group membership. No
+artifact filtering was applied, which matters most for the C>A-dominant case.
 
 ---
 
@@ -69,6 +128,10 @@ All 3,600,963 MAF rows carry `NCBI_Build = GRCh37`. No mixed builds.
 All 13,539 unique transcripts resolved; no failed REST batches.
 
 Plan threshold was ≤1% mismatch. Observed 0.0000%.
+
+The cohort was independently rebuilt from a fresh download on 6 December 2026
+(SHA-256 identical) and returned **exactly 531 patients**, matching
+`results/cohort.csv`.
 
 ### The necessary caveat
 
@@ -143,10 +206,9 @@ restricted, whereas these are class I candidates.
 |---|---|---|
 | `results/cohort.csv` | 44 KB | committed |
 | `results/pipeline_attrition.csv` | 0.4 KB | committed |
-| `unique_peptides.txt.gz` | 3.6 MB | committed |
-| `cohort_missense.tsv` | 2.9 MB | Zenodo at release |
-| `cohort_peptides.tsv` | 87.7 MB | Zenodo at release |
-| `proteins_cohort_grch37.tsv` | — | regenerable from the REST API |
+| `cohort_missense.tsv` | 2.9 MB | regenerable |
+| `cohort_peptides.tsv` | 87.7 MB | regenerable; Zenodo at release |
+| `unique_peptides.txt.gz` | 3.6 MB | regenerable |
 | `mc3.v0.2.8.PUBLIC.maf.gz` | 718 MB | not redistributed; see `docs/data_acquisition.md` |
 
 The attrition table has no unexplained gaps. An unreconciled variant count was
@@ -164,9 +226,5 @@ presentation predictor returns the best allele per peptide, so this is
 1.45M rows rather than 8.7M — and best-allele is the quantity the analysis
 uses, since the question is how many peptides bind *any* allele in the panel.
 
-Restricting to 9mers would cut the input by roughly three quarters. The full
-8–11 range is what `ANALYSIS_PLAN.md` specifies; the subset is a fallback if
-compute binds. Both are drawn from the same generated set, so the choice can be
-deferred.
-
 `src/stage3.py` targets a GitHub Codespace and writes `predictions.tsv.gz`.
+Until it runs, this study has no result.
