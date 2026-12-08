@@ -33,6 +33,16 @@ reproduced, contained an unexplained discrepancy in its variant counts, and
 asserted a conclusion its own summary table contradicted. That section was
 withdrawn. The common cause was that the analysis preceded the plan.
 
+The withdrawal is on the record. The section was Section 4 of
+[gbm-hybrid-mrna-framework](https://github.com/collingeorge/gbm-hybrid-mrna-framework),
+a mechanistic literature synthesis on glioblastoma immunotherapy; its version 11
+(October 2026) removed the computational neoantigen burden analysis, and its
+figures, tables and claims, because the 2025 code and processed output were no
+longer available and the results could not be verified. This repository is that
+analysis being rebuilt from public TCGA data, with the plan written first. It is
+a narrower question than the withdrawn section asked, and it is not a
+reinstatement of it: the synthesis does not depend on what this study finds.
+
 This repository exists from the first run rather than being assembled at
 submission, and the plan was written before any prediction was performed.
 
